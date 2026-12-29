@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campus Ballot: Online Voting System</title>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#e9ebf1;--paper:#fff;--ink:#17193b;--mute:#5d607a;--line:#c9ccda;--brand:#8c1d2f;--stamp:#4a2f9e;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121326;--paper:#1b1d36;--ink:#eceefa;--mute:#a4a7c4;--line:#363a5e;--brand:#e56b7d;--stamp:#a996ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121326;--paper:#1b1d36;--ink:#eceefa;--mute:#a4a7c4;--line:#363a5e;--brand:#e56b7d;--stamp:#a996ff;color-scheme:dark}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Anek Latin',system-ui,sans-serif}
+header,main{max-width:760px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px double var(--ink)}
+header b{font-size:20px;font-weight:800}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:24px 0 8px;font-weight:800}
+h2{font-size:21px;margin:32px 0 8px}
+p{color:var(--mute);margin:4px 0 16px}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);padding:20px;position:relative}
+input{font:inherit;width:100%;padding:11px;margin:4px 0 12px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:4px}
+button{font:inherit;font-weight:700;padding:10px 18px;border-radius:4px;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+button.go{background:var(--brand);border-color:var(--brand);color:var(--paper)}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+.row{display:grid;grid-template-columns:32px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.row small{display:block;color:var(--mute)}
+.pick{background:color-mix(in srgb,var(--stamp) 12%,transparent)}
+.num{font-weight:800;text-align:center}
+.bar{height:8px;background:var(--stamp);margin-top:6px}
+.err{color:var(--brand);min-height:24px}
+.stamp{width:150px;height:150px;margin:20px auto;border:5px double var(--stamp);color:var(--stamp);border-radius:50%;display:grid;place-content:center;text-align:center;font-weight:800;font-size:24px;line-height:1.1;transform:rotate(-12deg);animation:hit .35s ease-out}
+@keyframes hit{from{transform:rotate(-12deg) scale(1.8);opacity:0}}
+@media(prefers-reduced-motion:reduce){.stamp{animation:none}}
+.add{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.add input{flex:1 1 140px;margin:0;width:auto}
+
+/* extra styling */
+body{background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--ink) 13%,transparent) 1px,transparent 0) 0 0/22px 22px,var(--bg);min-height:100vh}
+header{margin-top:12px;background:var(--paper);border:1.5px solid var(--ink);border-top:6px solid var(--brand);border-radius:12px}
+header b{display:flex;align-items:center;gap:12px;letter-spacing:.3px}
+header b::before{content:"";width:44px;height:44px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2211%22%20fill%3D%22%238c1d2f%22/%3E%3Cpath%20d%3D%22M15%206h18v22H15z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M19%2016l4%204%207-8%22%20fill%3D%22none%22%20stroke%3D%22%234a2f9e%22%20stroke-width%3D%223.5%22/%3E%3Cpath%20d%3D%22M8%2026h32v15H8z%22%20fill%3D%22%23f4b740%22/%3E%3Cpath%20d%3D%22M13%2026h22v3H13z%22%20fill%3D%22%2317193b%22/%3E%3C/svg%3E") center/contain no-repeat}
+h1{letter-spacing:-.5px}
+h1::after{content:"";display:block;width:72px;height:6px;margin-top:10px;border-radius:3px;background:linear-gradient(90deg,var(--brand),var(--stamp))}
+.sheet{border-radius:14px;box-shadow:6px 6px 0 color-mix(in srgb,var(--ink) 14%,transparent);animation:rise .35s ease-out}
+.row{padding:14px 10px;border-radius:10px;transition:background .2s,transform .2s}
+.row:hover{transform:translateX(4px);background:color-mix(in srgb,var(--stamp) 7%,transparent)}
+.row.pick{background:color-mix(in srgb,var(--stamp) 16%,transparent);box-shadow:inset 4px 0 0 var(--stamp)}
+.num{width:32px;height:32px;line-height:32px;border-radius:50%;border:1.5px solid var(--ink)}
+input{border-radius:8px;transition:border-color .2s,box-shadow .2s}
+input:focus{border-color:var(--stamp);box-shadow:0 0 0 4px color-mix(in srgb,var(--stamp) 20%,transparent)}
+button{border-radius:999px;transition:transform .15s,box-shadow .15s}
+button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 4px 0 color-mix(in srgb,var(--ink) 25%,transparent)}
+button:active:not(:disabled){transform:none;box-shadow:none}
+button:disabled{opacity:.45;cursor:not-allowed}
+.sheet>button.go{width:100%;margin-top:14px}
+.bar{height:12px;border-radius:99px;margin-bottom:14px;background:linear-gradient(90deg,var(--brand),var(--stamp));transition:width .6s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+select{font:inherit;width:100%;padding:11px;margin:4px 0 12px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2211%22%20fill%3D%22%238c1d2f%22/%3E%3Cpath%20d%3D%22M15%206h18v22H15z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M19%2016l4%204%207-8%22%20fill%3D%22none%22%20stroke%3D%22%234a2f9e%22%20stroke-width%3D%223.5%22/%3E%3Cpath%20d%3D%22M8%2026h32v15H8z%22%20fill%3D%22%23f4b740%22/%3E%3Cpath%20d%3D%22M13%2026h22v3H13z%22%20fill%3D%22%2317193b%22/%3E%3C/svg%3E">
+</head><body><div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script src="app.js"></script></body></html>
